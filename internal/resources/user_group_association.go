@@ -128,5 +128,3 @@ func (r *UserGroupAssociationResource) Delete(ctx context.Context, req resource.
 		resp.Diagnostics.AddError("Error disassociating user from group", err.Error())
 	}
 }
-
-

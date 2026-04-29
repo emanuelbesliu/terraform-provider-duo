@@ -87,5 +87,3 @@ func (d *UsersDataSource) Read(ctx context.Context, _ datasource.ReadRequest, re
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
-
-
