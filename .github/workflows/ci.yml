@@ -64,3 +64,43 @@ jobs:
 
       - name: Run unit tests
         run: go test -v -count=1 ./...
+
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Check docs exist
+        run: |
+          missing=0
+          for resource in user group admin integration user_group_association; do
+            if [ ! -f "docs/resources/${resource}.md" ]; then
+              echo "Missing: docs/resources/${resource}.md"
+              missing=1
+            fi
+            if [ ! -f "examples/resources/duo_${resource}/resource.tf" ]; then
+              echo "Missing: examples/resources/duo_${resource}/resource.tf"
+              missing=1
+            fi
+          done
+          for datasource in user group users groups; do
+            if [ ! -f "docs/data-sources/${datasource}.md" ]; then
+              echo "Missing: docs/data-sources/${datasource}.md"
+              missing=1
+            fi
+            if [ ! -f "examples/data-sources/duo_${datasource}/data-source.tf" ]; then
+              echo "Missing: examples/data-sources/duo_${datasource}/data-source.tf"
+              missing=1
+            fi
+          done
+          if [ ! -f "docs/index.md" ]; then
+            echo "Missing: docs/index.md"
+            missing=1
+          fi
+          if [ "$missing" -eq 1 ]; then
+            echo "Documentation files are missing!"
+            exit 1
+          fi
+          echo "All documentation files present."
