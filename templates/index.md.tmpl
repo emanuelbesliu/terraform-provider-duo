@@ -1,0 +1,28 @@
+---
+page_title: "{{.ProviderShortName}} Provider"
+subcategory: ""
+description: |-
+  Terraform provider for managing Duo Admin API resources.
+---
+
+# {{.ProviderShortName}} Provider
+
+The Duo provider enables Terraform to manage resources via the [Duo Admin API](https://duo.com/docs/adminapi).
+
+It supports managing users, groups, admins, integrations, and user-group associations.
+
+## Authentication
+
+The provider requires the API hostname, integration key, and secret key for your Duo Admin API application. These can be set via provider attributes or environment variables:
+
+| Attribute | Environment Variable |
+|---|---|
+| `api_hostname` | `DUO_API_HOSTNAME` |
+| `integration_key` | `DUO_INTEGRATION_KEY` |
+| `secret_key` | `DUO_SECRET_KEY` |
+
+## Example Usage
+
+{{tffile "examples/provider/provider.tf"}}
+
+{{ .SchemaMarkdown | trimspace }}
